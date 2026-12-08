@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ember Kitchen</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+    .banner {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+      overflow: hidden;
+    }
+    video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 40%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      text-align: center;
+      z-index: 2;
+    }
+    .title {
+      font-family: 'Orbitron', Arial Black, Arial, sans-serif;
+      font-weight: 900;
+      font-size: clamp(26px, 6vw, 42px);
+      line-height: 1.1;
+      letter-spacing: 0.05em;
+      color: #ff6b1a;
+      text-shadow: 
+        0 0 12px #ff4500,
+        0 0 24px #ff4500,
+        0 0 36px #ff6b1a,
+        0 3px 10px rgba(0,0,0,0.95);
+    }
+    .cta {
+      font-family: 'Orbitron', Arial Black, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      color: #000;
+      background: #00ffd5;
+      padding: 9px 24px;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .banner:hover .cta {
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <a class="banner" href="https://theemberkitchen.blogspot.com/?zx=5b29a30ff6da7d6" target="_top">
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <div class="overlay">
+      <div class="title">THE EMBER KITCHEN</div>
+      <div class="cta">CLICK HERE</div>
+    </div>
+  </a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const videos = document.querySelectorAll('video');
+      videos.forEach(video => {
+        video.muted = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            const tryPlay = () => {
+              video.play().catch(() => {});
+              document.removeEventListener('touchstart', tryPlay);
+              document.removeEventListener('click', tryPlay);
+            };
+            document.addEventListener('touchstart', tryPlay, { once: true });
+            document.addEventListener('click', tryPlay, { once: true });
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
